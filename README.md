@@ -22,7 +22,7 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/noblefloyd/picture-color.git
+git clone https://github.com/yangjianxie/picture-color.git
 cd picture-color
 
 # 创建虚拟环境（推荐）
