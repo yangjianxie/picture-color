@@ -2,6 +2,8 @@
 Photo processing utilities for ID photo background replacement.
 """
 
+from __future__ import annotations
+
 import cv2
 import numpy as np
 from PIL import Image
@@ -31,8 +33,17 @@ PRESET_COLORS = {
 
 def hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
     """Convert hex color string like '#438EDB' to (R, G, B) tuple."""
-    hex_color = hex_color.lstrip("#")
-    return tuple(int(hex_color[i : i + 2], 16) for i in (0, 2, 4))
+    if not isinstance(hex_color, str):
+        raise ValueError("hex_color must be a string")
+
+    normalized = hex_color.strip().lstrip("#")
+    if len(normalized) != 6:
+        raise ValueError("hex_color must be in '#RRGGBB' format")
+
+    try:
+        return tuple(int(normalized[i : i + 2], 16) for i in (0, 2, 4))
+    except ValueError as exc:
+        raise ValueError("hex_color must contain only hexadecimal digits") from exc
 
 
 def apply_edge_feather(

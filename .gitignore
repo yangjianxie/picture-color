@@ -26,8 +26,12 @@ env/
 Thumbs.db
 
 # Gradio
+.gradio/
 gradio_cached_examples/
 *.pkl
 
 # Model files (downloaded by rembg)
 .u2net/
+
+# Local caches
+.numba_cache/
