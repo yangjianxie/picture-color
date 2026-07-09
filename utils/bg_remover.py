@@ -3,7 +3,18 @@ Background removal utility using rembg (U2-Net based).
 """
 
 import io
+import os
+import tempfile
+from pathlib import Path
+
 from PIL import Image
+
+# pymatting/numba may fail to initialize caching in some app-managed Python
+# environments unless it has an explicit writable cache directory.
+_numba_cache_dir = Path(tempfile.gettempdir()) / "picture-color-numba-cache"
+_numba_cache_dir.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("NUMBA_CACHE_DIR", str(_numba_cache_dir))
+
 from rembg import remove
 
 
